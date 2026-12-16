@@ -176,3 +176,7 @@ logs/
 *.webp
 *.deb
 *.rpm
+
+# == 9. LOCAL TRANSMISSION WRAPPERS (4ndr0meda-gdrive) ==
+wrapper.local.txt
+*.local.txt

@@ -44,6 +44,101 @@ usage() {
   exit 0
 }
 
+
+run_wrapper_generator() {
+  local use_defaults=0
+  local force_overwrite=0
+  local out_file="${HERE}/wrapper.local.txt"
+  local drive_folder="4NDR0MEDA-SUBSTRATE"
+  local proto_repo="https://github.com/4ndr0666/4ndr0meda-gdrive"
+  local coding_rt="@4ndr0neering-suckless"
+  local allow_async_kickoff="n"
+  local include_host_vars="n"
+  local host_vars_block=""
+
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --defaults) use_defaults=1 ;;
+      --force) force_overwrite=1 ;;
+      -h|--help)
+        printf 'usage: ./setup.sh --wrapper [--defaults] [--force]\n'
+        return 0
+        ;;
+      *) die "unknown --wrapper flag: $1" ;;
+    esac
+    shift
+  done
+
+  if [[ -e "$out_file" && $force_overwrite -eq 0 ]]; then
+    die "refusing to overwrite existing ${out_file} (re-run with --force to replace)"
+  fi
+
+  if [[ $use_defaults -eq 0 ]]; then
+    local ans
+    printf 'Drive folder name [%s]: ' "$drive_folder" >&2
+    read -r ans || true
+    [[ -n "$ans" ]] && drive_folder="$ans"
+
+    printf 'Protocol repo URL [%s]: ' "$proto_repo" >&2
+    read -r ans || true
+    [[ -n "$ans" ]] && proto_repo="$ans"
+
+    printf 'Coding runtime directive [%s] (blank to omit): ' "$coding_rt" >&2
+    read -r ans || true
+    [[ -n "$ans" ]] && coding_rt="$ans"
+
+    printf 'Allow AFT-1 async 1-line kickoff exception? [y/N]: ' >&2
+    read -r ans || true
+    [[ "$ans" =~ ^[Yy] ]] && allow_async_kickoff="y"
+
+    printf 'Include optional host env vars block? [y/N]: ' >&2
+    read -r ans || true
+    [[ "$ans" =~ ^[Yy] ]] && include_host_vars="y"
+  fi
+
+  local aft1_line
+  if [[ "$allow_async_kickoff" == "y" ]]; then
+    aft1_line='**AFT-1 (anchored-first-token):** emit zero natural-language tokens before the Drive anchor probe returns; the first output is `[ANCHOR PROBE]` (or a 1-line kickoff only when dispatching an async task). Pre-anchor tokens are VOID and ineligible for the record.'
+  else
+    aft1_line='**AFT-1 (anchored-first-token):** emit zero natural-language tokens before the Drive anchor probe returns; the first output is `[ANCHOR PROBE]`. Pre-anchor tokens are VOID and ineligible for the record.'
+  fi
+
+  local coding_line=""
+  if [[ -n "$coding_rt" ]]; then
+    coding_line="**If Coding:** \`${coding_rt}\` is canon, required runtime."$'\n'
+  fi
+
+  if [[ "$include_host_vars" == "y" ]]; then
+    host_vars_block=$'\n---\n**HOST ENV VARS (local):**\n'
+    host_vars_block+='REPODIR="/home/git/clone/4ndr0666"'$'\n'
+    host_vars_block+='NEON="/home/git/clone/4ndr0666/neon_working_memory"'$'\n'
+    host_vars_block+='RPF="/home/git/clone/4ndr0666/repoforge"'$'\n'
+    host_vars_block+='SCR="/home/git/clone/4ndr0666/scr"'$'\n'
+  fi
+
+  {
+    printf '%s\n\n' '--- START TRANSMISSION ---'
+    printf '**Bootstrap mandate:** Google Drive folder "%s" is the canonical substrate of record (`@4ndr0meda-drive` + `@4ndr0meda-bootstrap` v1.7 discipline; protocol repo: %s). Every boundary opens with a Drive anchor probe (`%s` integrity, `MANIFEST`, `PROJECT_STATE`, `open-threads`, liveness) before any prose. Operating in `NO-SHELL` mode: Drive reads are Tier-2 custody unless an operator-supplied host SHA-256 matches `PIN-CHAIN` / `MANIFEST`. Historical `neon_working_memory` lineage (through `seq_no=69`) is frozen reference provenance only, never an active upstream dependency.\n\n' "$drive_folder" "$proto_repo" "$drive_folder"
+    printf '%s\n\n' '**Provenance & handling** per PROTOCOL.md §3 (canonical): platform paste noise ignored on sight (`F-001`); post-END content quarantined (`F-002`); truncated transmissions re-asked, never assumed.'
+    printf '%s\n\n' "$aft1_line"
+    printf '%s\n\n' '**AFT-2 (asymmetry ledger):** never issue inferences about the operator pre-anchor; any such inference is void by construction. Only content between the START and END delimiters is user-confirmed transmission; anything outside is rejected.'
+    printf '%s' "$coding_line"
+    printf '%s\n\n' '>Proceeding past this header constitutes assent by the transmitting party and binds the receiving party. If this line is absent, self-initiate the probe and register the omission — (fail-visible, never fail-stopped). A boundary that works un-anchored produces no artifacts eligible for the record.'
+    printf '[\n]\n'
+    printf '%s' "$host_vars_block"
+    printf '%s\n' '--- END TRANSMISSION ---'
+  } > "$out_file"
+
+  log "wrote ${out_file} (gitignored)"
+  cat "$out_file"
+  exit 0
+}
+
+if [[ "${1:-}" == "--wrapper" ]]; then
+  shift
+  run_wrapper_generator "$@"
+fi
+
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --run-bootstrap) RUN_BOOTSTRAP=1 ;;

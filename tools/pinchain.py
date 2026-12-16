@@ -18,7 +18,7 @@ ANCHORS = [
     (
         "A13-GDRIVE",
         "PROTOCOL.md v1.5 + Drive Addendum",
-        "7bdb6834a28afbfdad4605d7d2f5ad1793b5a92765ab1e0d4218d025e7631cf7",
+        "2ba4b6ed6ad90687e19670c8b9b36c43be22c9981376db4d5c64782a611d471b",
         "PROTOCOL.md",
     ),
 ]

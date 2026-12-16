@@ -147,3 +147,20 @@ This repository is the **Google Drive substrate variant** of `4ndr0666/4ndr0meda
 #### D-4. Zero-Duplicate Write Rule
 - Create new Google Docs (`session-NNN`, `delta-NNN`, capture records) with `drive:create_file` only once, then populate via `docs_agent`.
 - Update existing canonical Google Docs strictly in place; never call `drive:create_file` for an existing canonical title.
+
+#### D-5. Drive File Format & Auto-Conversion Rules
+- **Extensionless native Google Docs:** Active canonical working-state Docs (`PROTOCOL`, `GENESIS`, `PIN-CHAIN`, `WITNESS-CORE`, `MANIFEST`, `worklog`, `INSTRUMENTS`, `memory/PROJECT_STATE`, `memory/decisions-ledger`, `memory/open-threads`, `memory/findings`, `sessions/MANIFEST`, `captures/*`) are stored as extensionless native Google Docs so `docs_agent` edits them in place without Gate A duplicate-title collisions.
+- **Auto-converted uploads:** Uploaded `.md` and `.txt` files auto-convert to Google Docs on Drive import (`.txt` extension is stripped, e.g., `LATEST-ECHO.txt` -> `LATEST-ECHO`).
+- **Raw artifacts:** `.sh`, `.py`, `.json`, `.jsonl`, `.png`, and `.svg` files remain raw binary/text files with extensions intact.
+
+#### D-6. Canonical Drive Folder Naming & Legacy Compatibility
+- Canonical Drive root folder name: **`4NDR0MEDA-SUBSTRATE`** (hyphen).
+- Legacy underscore compatibility: earlier `user:4ndr0meda-drive` defaults referenced `4NDR0MEDA_SUBSTRATE` (underscore). Parameterize the folder name via `setup.sh --wrapper` or align the Drive folder title/discovery query before running `meda probe` / `meda boot`.
+
+#### D-7. Frozen Git-Lineage History vs. Active Drive Journals
+- `memory/WORKLOG.md` and `memory/capture-chain.jsonl` are **frozen historical Git-lineage artifacts** (originating from `4ndr0666/neon_working_memory` through `seq_no=69`). Do not append new Drive sessions to them.
+- Active Drive-native journals are root **`worklog`** (append-only, newest at bottom) and **`captures/`** (`C1`/`C2`/`C3` checkpoint Docs).
+
+#### D-8. Transmission Wrapper Reference
+- Official transmission wrappers and customizable hybrid/host skeleton: [`docs/TRANSMISSION-WRAPPER.md`](docs/TRANSMISSION-WRAPPER.md).
+- Generate a host-specific local wrapper (`wrapper.local.txt`, gitignored) via `./setup.sh --wrapper`.

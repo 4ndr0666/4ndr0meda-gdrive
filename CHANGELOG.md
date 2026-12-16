@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.0-gdrive] — 2026-12-16
+### Retrospective Adjustments & Interactive Wrapper Generator
+- **Standardized Drive root naming (`PROTOCOL.md` D-6):** Confirmed `4NDR0MEDA-SUBSTRATE` (hyphen) as canonical, with legacy underscore `4NDR0MEDA_SUBSTRATE` compatibility note and parameterization in `setup.sh --wrapper`.
+- **Frozen Git-lineage history (`memory/README.md`, `PROTOCOL.md` D-7):** Documented `memory/WORKLOG.md` and `memory/capture-chain.jsonl` as frozen historical Git-lineage artifacts (`neon_working_memory` through `seq_no=69`), distinct from active Drive-native root `worklog` and `captures/`.
+- **Drive format/conversion rules (`PROTOCOL.md` D-5):** Documented extensionless native Google Docs (in-place editable, Gate A safe), auto-converted `.md`/`.txt` uploads (`.txt` stripped), and raw `.sh`/`.py`/`.json`/`.jsonl`/`.png`/`.svg`.
+- **Cross-link & hybrid wrapper skeleton (`PROTOCOL.md` D-8, `docs/TRANSMISSION-WRAPPER.md`, `.gitignore`):** Linked `docs/TRANSMISSION-WRAPPER.md` from `PROTOCOL.md`, added customizable hybrid/host skeleton (with `neon_working_memory` strictly as historical provenance), and gitignored `wrapper.local.txt` / `*.local.txt`.
+- **Interactive wrapper generator (`setup.sh --wrapper`):** Added `--wrapper`, `--defaults`, and `--force` flags (no silent overwrite of `wrapper.local.txt`, POSIX/Bash/ZSH-safe, prints rendered wrapper ready to copy).
+- **Re-pinned integrity:** Updated `PIN-CHAIN.md` and `tools/pinchain.py` (`A13-GDRIVE`) and rebuilt `MANIFEST.sha256` (also resolving PR #1 `README.md` hash drift).
+
 ## [1.0.0-gdrive] — 2026-12-16
 ### Drive-vs-Git Migration Delta (`4ndr0meda-gdrive`)
 - Forked standalone Drive substrate variant from `4ndr0666/4ndr0meda` (`14ac9b07`) with clean `memory/`, `sessions/`, and `captures/` templates modeled on `4ndr0666/neon_working_memory` (`55569f59`).

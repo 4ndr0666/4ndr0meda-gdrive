@@ -1,0 +1,21 @@
+# Protocol runtime & ephemeral boundary state
+.bootstrap-journal
+.liveness
+dist/
+
+# Python / packaging artifacts
+__pycache__/
+*.pyc
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local scratch & OS artifacts
+*.tmp
+*.bak
+.DS_Store

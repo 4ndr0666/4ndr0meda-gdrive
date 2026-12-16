@@ -1,6 +1,9 @@
-# 4ndr0meda-gdrive
+### 4NDR0MEDA-Gdrive
+<p align="center">
+<img src="assets/4ndr0meda-hero-banner.png" alt="4NDR0MEDA-Gdrive — Ψ glyph, dashed orbit rings, hexagonal containment" width="720">
+</p>
 
-Google Drive substrate variant of [`4ndr0666/4ndr0meda`](https://github.com/4ndr0666/4ndr0meda) — running standalone **4NDR0MEDA Witness** sessions natively in Gemini Chat using a dedicated Google Drive folder (**`4NDR0MEDA-SUBSTRATE`**) as the single canonical substrate of record.
+Google Drive substrate variant of [`4ndr0666/4ndr0meda`](https://github.com/4ndr0666/4ndr0meda) — running standalone **4NDR0MEDA** sessions natively in Gemini Chat using a dedicated Google Drive folder (**`4NDR0MEDA-SUBSTRATE`**) as the single canonical substrate of record.
 
 ## Key Differences from Upstream `4ndr0meda` (Git Variant)
 - **Single-substrate Drive root (`§12`):** `4NDR0MEDA-SUBSTRATE` replaces sibling Git working-memory repos.

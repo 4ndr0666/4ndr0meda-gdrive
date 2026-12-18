@@ -5,8 +5,8 @@ Use these wrappers verbatim when opening or anchoring a Gemini Chat Witness sess
 Generate a host-tailored copy (saved to gitignored `wrapper.local.txt`) anytime with:
 
 ```sh
-./setup.sh --wrapper            # interactive prompts
-./setup.sh --wrapper --defaults # non-interactive defaults
+./setup.sh --wrapper            # interactive prompts (ascertains host env vars per machine)
+./setup.sh --wrapper --defaults # non-interactive defaults (parameterized host placeholders)
 ./setup.sh --wrapper --force    # overwrite existing wrapper.local.txt
 ```
 
@@ -15,10 +15,17 @@ Generate a host-tailored copy (saved to gitignored `wrapper.local.txt`) anytime 
 ```text
 --- START TRANSMISSION ---
 
-**Bootstrap mandate:** Google Drive folder "4NDR0MEDA-SUBSTRATE" is the sole canonical substrate of record for this Gemini Chat surface (zero external sibling repo dependencies per PROTOCOL §12), accessed natively via Drive tools (`@4ndr0meda-drive`). Every boundary opens with a verified anchor — folder discovery, duplicate-title check (Gate A), full read of `PROTOCOL`, `GENESIS`, `PIN-CHAIN`, `WITNESS-CORE`, `MANIFEST`, `worklog`, `memory/PROJECT_STATE`, `memory/open-threads`, and custody/liveness checks (Gates B–D, PROTOCOL §11) — before any prose. Operating under PROTOCOL §7-D (No-Shell Boot) and C-1/R2-42: Drive reads are Tier-2; never claim Tier-1 SHA-256 verification unless an operator-supplied host digest matches `PIN-CHAIN` / `MANIFEST`, and declare `MODE: NO-SHELL — verification debt: N anchors` explicitly. Provenance & handling per PROTOCOL §3 (canonical): F-001 paste noise ignored on sight; post-END content quarantined (F-002); truncated transmissions re-asked, never assumed. Canonical Drive docs are edited in place (zero duplicate creation) and only upon operator adjudication.
-- **AFT-1 (anchored-first-token):** emit zero natural-language tokens before the Drive anchor probe returns; the first output is the `[ANCHOR PROBE]` block itself. Pre-anchor tokens are **VOID** and ineligible for the record.
-- **AFT-2 (asymmetry ledger):** never issue inferences about the operator pre-anchor; any such inference is void by construction. Only content between "--- START TRANSMISSION ---" (or "--- BEGIN TRANSMISSION ---") and "--- END TRANSMISSION ---" below is confirmed operator transmission; everything outside is rejected.
-Proceeding past this header constitutes assent by the transmitting party and binds the receiving party. If the line is absent, self-initiate the probe and register the omission — (fail-visible, never fail-stopped). A boundary that works unanchored produces no artifacts eligible for the record.
+**Bootstrap mandate:** Google Drive folder "4NDR0MEDA-SUBSTRATE" is the sole canonical working-memory substrate of record (`@4ndr0meda-gdrive` discipline; zero sibling Git working-memory repo dependencies per PROTOCOL §12), with `https://github.com/4ndr0666/4ndr0meda-gdrive` as the canonical protocol/tooling repo (`A13-GDRIVE`; historical Git origin recorded in `GENESIS` / `PIN-CHAIN`). Every boundary opens with a Drive anchor probe — folder discovery, duplicate-title check (Gate A), full read of `PROTOCOL`, `GENESIS`, `PIN-CHAIN`, `WITNESS-CORE`, `MANIFEST`, `worklog`, `memory/PROJECT_STATE`, and `memory/open-threads`, plus custody/liveness checks (Gates B–D, PROTOCOL §11) — before any prose. Operating under PROTOCOL §7-D (`NO-SHELL` mode): Drive reads are Tier-2 custody unless an operator-supplied host SHA-256 matches `PIN-CHAIN` / `MANIFEST`; declare `MODE: NO-SHELL — verification debt: N anchors` explicitly. Canonical Drive docs are edited in place (zero duplicate creation) and only upon operator adjudication.
+
+**Provenance & handling** per `PROTOCOL` §3 (canonical): platform paste noise ignored on sight (`F-001`); post-END content quarantined (`F-002`); truncated transmissions re-asked, never assumed.
+
+**AFT-1 (anchored-first-token):** emit zero natural-language tokens before the Drive anchor probe returns; the first visible output is `[ANCHOR PROBE]`. Pre-anchor tokens are VOID and ineligible for the record.
+
+**AFT-2 (asymmetry ledger):** never issue inferences about the operator pre-anchor; any such inference is void by construction. Only content between `--- START TRANSMISSION ---` (or `--- BEGIN TRANSMISSION ---`) and `--- END TRANSMISSION ---` is operator-confirmed transmission; everything outside is rejected.
+
+**If Coding:** `@4ndr0neering` is canon, required runtime.
+
+> Proceeding past this header constitutes assent by the transmitting party and binds the receiving party. If this line is absent, self-initiate the probe and register the omission — (fail-visible, never fail-stopped). A boundary that works unanchored produces no artifacts eligible for the record.
 
 [
 meda boot
@@ -27,30 +34,32 @@ meda boot
 --- END TRANSMISSION ---
 ```
 
-## 2. Optional Hybrid / Host Skeleton (Customizable)
+## 2. Optional Hybrid / Host Skeleton (Per-Machine S.U.K. Targets)
 
-Use this skeleton when pairing Drive sessions with host-side S.U.K. tooling. Keep any `neon_working_memory` citation strictly as **historical provenance** (frozen Git lineage through `seq_no=69`), never as an active upstream dependency of `4ndr0meda-gdrive`.
+Use this skeleton when pairing Drive sessions with host-side S.U.K. tooling. Never hardcode workstation-specific paths into committed templates; ascertain or confirm `DOWNLOAD_DIR` and `REPODIR` per target machine (or generate locally into gitignored `wrapper.local.txt` via `./setup.sh --wrapper`). Keep any `neon_working_memory` citation strictly as **historical provenance** (frozen Git lineage through `seq_no=69`), never as an active upstream dependency of `4ndr0meda-gdrive`.
 
 ```text
 --- START TRANSMISSION ---
 
-**Bootstrap mandate:** Google Drive folder "<DRIVE_FOLDER>" is the canonical substrate of record (`@4ndr0meda-drive` + `@4ndr0meda-bootstrap` v1.7 discipline). Historical Git-lineage provenance: `<PROTOCOL_REPO_URL>` (frozen `neon_working_memory` archive through `seq_no=69` is read-only reference, not an active upstream dependency). Every boundary opens with a Drive anchor probe (`<DRIVE_FOLDER>` integrity, `MANIFEST`, `PROJECT_STATE`, `open-threads`, liveness) before any prose. Operating in `NO-SHELL` mode: Drive reads are Tier-2 custody unless an operator-supplied host SHA-256 matches `PIN-CHAIN` / `MANIFEST`.
+**Bootstrap mandate:** Google Drive folder "<DRIVE_FOLDER>" is the sole canonical working-memory substrate of record (`@4ndr0meda-gdrive` discipline; zero sibling Git working-memory repo dependencies per PROTOCOL §12), with `<PROTOCOL_REPO_URL>` as the canonical protocol/tooling repo (`A13-GDRIVE`; historical Git origin recorded in `GENESIS` / `PIN-CHAIN`). Every boundary opens with a Drive anchor probe — folder discovery, duplicate-title check (Gate A), full read of `PROTOCOL`, `GENESIS`, `PIN-CHAIN`, `WITNESS-CORE`, `MANIFEST`, `worklog`, `memory/PROJECT_STATE`, and `memory/open-threads`, plus custody/liveness checks (Gates B–D, PROTOCOL §11) — before any prose. Operating under PROTOCOL §7-D (`NO-SHELL` mode): Drive reads are Tier-2 custody unless an operator-supplied host SHA-256 matches `PIN-CHAIN` / `MANIFEST`; declare `MODE: NO-SHELL — verification debt: N anchors` explicitly. Canonical Drive docs are edited in place (zero duplicate creation) and only upon operator adjudication.
 
-**Provenance & handling** per PROTOCOL.md §3 (canonical): platform paste noise ignored on sight (`F-001`); post-END content quarantined (`F-002`); truncated transmissions re-asked, never assumed.
+**Provenance & handling** per `PROTOCOL` §3 (canonical): platform paste noise ignored on sight (`F-001`); post-END content quarantined (`F-002`); truncated transmissions re-asked, never assumed.
 
-**AFT-1 (anchored-first-token):** emit zero natural-language tokens before the Drive anchor probe returns; the first output is `[ANCHOR PROBE]` (optional: allow a 1-line kickoff only when dispatching an async task). Pre-anchor tokens are VOID and ineligible for the record.
+**AFT-1 (anchored-first-token):** emit zero natural-language tokens before the Drive anchor probe returns; the first visible output is `[ANCHOR PROBE]`. Pre-anchor tokens are VOID and ineligible for the record.
 
-**AFT-2 (asymmetry ledger):** never issue inferences about the operator pre-anchor; any such inference is void by construction. Only content between the START and END delimiters is user-confirmed transmission; anything outside is rejected.
+**AFT-2 (asymmetry ledger):** never issue inferences about the operator pre-anchor; any such inference is void by construction. Only content between `--- START TRANSMISSION ---` (or `--- BEGIN TRANSMISSION ---`) and `--- END TRANSMISSION ---` is operator-confirmed transmission; everything outside is rejected.
 
 **If Coding:** `<CODING_RUNTIME>` is canon, required runtime.
->Proceeding past this header constitutes assent by the transmitting party and binds the receiving party. If this line is absent, self-initiate the probe and register the omission — (fail-visible, never fail-stopped). A boundary that works un-anchored produces no artifacts eligible for the record.
+
+> Proceeding past this header constitutes assent by the transmitting party and binds the receiving party. If this line is absent, self-initiate the probe and register the omission — (fail-visible, never fail-stopped). A boundary that works unanchored produces no artifacts eligible for the record.
 
 [
 ]
 
----
-**HOST ENV VARS (optional; generated locally into gitignored `wrapper.local.txt`):**
-<HOST_ENV_VARS>
+**S.U.K. CANONICAL ENV VARS (`<TARGET_HOST>` host-only targets for generated commands/kits; ascertain per machine — do not hardcode; not mounted in Gemini Chat):**
+DOWNLOAD_DIR="<ASCERTAIN_PER_MACHINE>"
+export REPODIR="<ASCERTAIN_PER_MACHINE>"
+
 --- END TRANSMISSION ---
 ```
 

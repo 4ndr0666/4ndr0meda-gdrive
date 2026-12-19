@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0] - 2026-12-19
+### Added
+- **Two-Tier Surface Delegation (`docs/two-tier-surface-delegation.md`):** Formalized `MODE: NO-SHELL` (`TIER-2-DRIVE`) for standard Gemini Chat alongside `MODE: AGENTIC-SANDBOX` (`TIER-2-EXPORT-HASH`) delegated strictly to Gemini Agentic Platform "Tasks".
+- **Agentic-Task Verifier (`tools/reconcile_gdrive_substrate.py`):** Zero-dependency Python 3 Gate A–D, monotonic `captures/capture-chain`, `LATEST-ECHO` 7-day liveness + `HEAD` SHA lockstep, and `TIER-2-EXPORT-HASH` SHA-256 verifier supporting both Markdown pipe tables and Google Docs `text/plain` exports.
+### Changed
+- **Transmission Wrapper (`templates/TRANSMISSION-WRAPPER.md`):** Added `memory/LATEST-ECHO` and `captures/capture-chain` to AFT-1 probe list, documented Two-Tier Surface Delegation, and enforced `text-transition-class` custody typing.
+
 ## [1.1.0-gdrive] — 2026-12-16
 ### Retrospective Adjustments & Interactive Wrapper Generator
 - **Standardized Drive root naming (`PROTOCOL.md` D-6):** Confirmed `4NDR0MEDA-SUBSTRATE` (hyphen) as canonical, with legacy underscore `4NDR0MEDA_SUBSTRATE` compatibility note and parameterization in `setup.sh --wrapper`.
